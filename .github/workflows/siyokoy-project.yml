@@ -14,7 +14,7 @@ on:
       composition:
         description: "Main video composition ID from src/Root.tsx"
         required: true
-        default: "Siyokoy"
+        default: "HorrorShort"
 
 jobs:
   render-chunks:
@@ -24,13 +24,13 @@ jobs:
       matrix:
         include:
           - chunk: "0"
-            frames: "0-299"
+            frames: "0-635"
           - chunk: "1"
-            frames: "300-599"
+            frames: "636-1271"
           - chunk: "2"
-            frames: "600-899"
+            frames: "1272-1907"
           - chunk: "3"
-            frames: "900-1199"
+            frames: "1908-2543"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,7 +53,6 @@ jobs:
           COMPOSITION: ${{ github.event.inputs.composition }}
         run: |
           npm install
-          npx remotion compositions src/index.ts
           mkdir -p /tmp/chunks
           npx remotion render src/index.ts "${COMPOSITION}" /tmp/chunks/chunk-${{ matrix.chunk }}.mp4 \
             --frames=${{ matrix.frames }} \
